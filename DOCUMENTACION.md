@@ -25,9 +25,11 @@ Bilingüe (español / inglés) con selector visible en todas las pantallas.
 - Proyecto de base de datos exclusivo **mtbb** (Supabase, ref `blxgtcjpfnictgskevnu`, región us-west-1, plan gratuito).
 - Esquema completo de la sección 5.2 con **seguridad por filas (RLS)** en todas las tablas y **PostGIS** (cálculos de mapa).
 - Acceso por rol funcionando (pasajero, conductora, central, administradora).
-- Proyecto de publicación `mtbb-app` con el dominio `app.mujerestransportistas.datable.com.mx` (falta el registro DNS, ver §6).
+- App en línea en **https://app.mujerestransportistas.datable.com.mx** (2-dic-2026), certificado de seguridad Let's Encrypt válido hasta el 1-mar-2027 (se renueva solo).
 
-### Hito 1 · Radio ✅ (código listo; falta cargar las claves de LiveKit para probar con 3 teléfonos)
+### Hito 1 · Radio ✅ código y claves listas · ⏳ falta la prueba con 3 teléfonos reales
+- Comprobado: la función `mtbb-radio-token` lee los 3 secretos, da pase a conductoras y central, y lo niega a pasajeros y a quien no tiene sesión. Los navegadores llegan al servidor de voz.
+- No comprobado aún: el audio de punta a punta. El entorno de desarrollo no permite conexiones de voz (WebRTC), así que la prueba se hace en teléfonos (ver §7, «Prueba con 3 teléfonos»).
 - Presiona y habla, recepción automática, canal general, privado una a una, difusión de la central.
 - Turno de palabra (una persona a la vez), tono de «ocupado», prioridad de la central para interrumpir.
 - Indicadores: quién habla (nombre y número económico), quién está conectada, estado de conexión.
@@ -87,6 +89,9 @@ Resultado del 1-dic-2026: **11 de 11 pruebas pasaron** (B no ve los viajes de A,
 
 ## 6. Despliegue
 
+- Repositorio: `d4tabl3-creator/mtbb-app` (privado), rama `main` = producción.
+- PENDIENTE (manual): enlazar el repositorio al proyecto para que cada cambio en `main` se publique solo: proyecto `mtbb-app` → **Settings** → **Git** → **Connect Git Repository** → GitHub → `mtbb-app`. Mientras tanto, cada publicación se dispara a mano.
+
 - Proyecto de publicación: `mtbb-app` (equipo Datable). Compila con `npm run build`; sale en `dist/`.
 - Variables públicas (van al navegador): `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`. Ya están cargadas en el proyecto.
 - Dominio: `app.mujerestransportistas.datable.com.mx`.
@@ -113,6 +118,15 @@ La app nunca guarda claves del radio. El navegador pide un pase a la función `m
 Salas: `mtbb-general` (todas + central) y `mtbb-dm-{idMenor}-{idMayor}` (privado). Al tocar «Privado» se avisa a la otra persona por el general y su teléfono abre el privado solo.
 
 **Consumo (por confirmar con el plan vigente de LiveKit):** el proveedor cobra minutos de conexión aunque nadie hable. 25 conductoras × 10 h × 30 días ≈ 450,000 minutos/mes. El plan gratuito sirve para la demostración y el piloto chico; para operar se propone el servidor propio.
+
+### Prueba con 3 teléfonos
+1. Teléfono A y B: abrir `https://app.mujerestransportistas.datable.com.mx/conductora` y entrar con Conductora EJEMPLO 1 y 2. Teléfono C (o computadora): `/central` con la cuenta de administradora.
+2. En los tres: tocar **Activar radio** y aceptar el micrófono. Esperar el punto verde «Conectada» y ver 3 en «Conectadas».
+3. A mantiene presionado y habla: B y C oyen en menos de 1 s y ven «Conductora EJEMPLO 1 · EJ-01».
+4. Mientras A habla, B presiona: debe oír el tono corto y ver «Ocupado».
+5. Mientras A habla, C (central) presiona: A queda cortada («Te interrumpió…») y todos oyen a la central.
+6. En A, tocar **🔒 Privado** junto a Conductora EJEMPLO 2: en B se abre solo el canal privado. A habla por el privado: B oye; C (en el general) NO oye.
+7. Poner A en modo avión 10 s y regresar: debe decir «Reconectando…» y volver a «Conectada».
 
 **Limitación de la versión web:** el radio se escucha con la app abierta y la pantalla encendida. Con el teléfono bloqueado llega en la Fase 2 (app nativa).
 
