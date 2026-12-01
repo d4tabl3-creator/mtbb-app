@@ -247,7 +247,7 @@ function ViajeActivo({ viaje, alCambiar }: { viaje: Viaje; alCambiar: () => void
   const [linea, setLinea] = useState("");
   useEffect(() => {
     void sb.rpc("mtbb_mi_codigo", { p_viaje: viaje.id }).then(({ data }) => setCodigo(String(data ?? "")));
-    void sb.from("mtbb_config").select("valor").eq("clave", "linea_mujeres").maybeSingle().then(({ data }) => setLinea(String(data?.valor ?? "")));
+    void sb.from("mtbb_config").select("valor").eq("clave", "linea_mujeres").maybeSingle().then(({ data }) => setLinea(typeof data?.valor === "string" ? data.valor : ""));
   }, [viaje.id]);
   const liga = `${location.origin}/v/${viaje.token_compartir}`;
   const estados: Record<string, string> = {
@@ -289,7 +289,9 @@ function ViajeActivo({ viaje, alCambiar }: { viaje: Viaje; alCambiar: () => void
       <button className="boton verde" onClick={() => void compartir()}>📤 {t("Compartir mi viaje en vivo", "Share my ride live")}</button>
       <div className="dos">
         <a className="boton peligro" href="tel:911">🆘 911</a>
-        {linea ? <a className="boton" href={`tel:${linea.replace(/\D/g, "")}`}>📞 {t("Línea Mujeres", "Women's line")}</a> : <span />}
+        {linea
+          ? <a className="boton" href={`tel:${linea.replace(/\D/g, "")}`}>📞 {t("Línea Mujeres", "Women's line")}</a>
+          : <button className="boton" disabled>📞 {t("Línea Mujeres: PENDIENTE", "Women's line: PENDING")}</button>}
       </div>
       {["solicitado", "ofertado", "asignado", "en_camino"].includes(viaje.estado) && (
         <button className="boton" onClick={() => void cancelar()}>{t("Cancelar viaje", "Cancel ride")}</button>

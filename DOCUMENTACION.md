@@ -37,7 +37,7 @@ Bilingüe (español / inglés) con selector visible en todas las pantallas.
 ### Pedido de viaje navegable ✅ (adelanto del Hito 3)
 - Origen (ubicación actual o mapa) y destino en mapa con las zonas dibujadas.
 - Precio cerrado calculado en el servidor, con etiqueta **EJEMPLO**.
-- Efectivo o tarjeta; ahora o reservado; código de abordaje de 4 dígitos; liga para compartir el viaje; botones 911 y Línea de las Mujeres; cancelar; historial.
+- Efectivo o tarjeta; ahora o reservado; código de abordaje de 4 dígitos; liga para compartir el viaje; botón 911 (Línea de atención a mujeres: PENDIENTE); cancelar; historial.
 - La central ve las solicitudes. **La asignación automática y las ofertas a conductoras llegan en el Hito 3.**
 
 ### Panel de la central (parcial, adelanto del Hito 2)
@@ -157,7 +157,7 @@ Las tarifas del aeropuerto son más altas que las del taxi local; la matriz se r
 
 ## 12. Pendientes (PENDIENTE = lo da la Unión o Alexa)
 
-- PENDIENTE: confirmar la Línea de las Mujeres (la app usa **311 132 52 25**, tomada del sitio actual).
+- PENDIENTE: número de la línea de atención a mujeres (lo confirma Liz). El 311 132 52 25 del sitio es de la campaña «Alto al acoso» y NO se usa. Al tenerlo: actualizar `mtbb_config` clave `linea_mujeres` (texto entre comillas) y el texto de `src/paginas/ViajeCompartido.tsx`.
 - PENDIENTE: lista de conductoras y unidades.
 - PENDIENTE: claves de LiveKit (cargarlas como secretos, §7).
 - PENDIENTE: texto del aviso de privacidad.

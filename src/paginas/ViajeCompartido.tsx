@@ -12,7 +12,6 @@ export function ViajeCompartido() {
   const t = useT();
   const { token = "" } = useParams();
   const [d, setD] = useState<Datos | null | undefined>(undefined);
-  const [linea, setLinea] = useState("");
 
   useEffect(() => {
     if (!/^[0-9a-f]{24}$/.test(token)) { setD(null); return; }
@@ -21,7 +20,6 @@ export function ViajeCompartido() {
     const id = setInterval(cargar, 10_000);
     return () => clearInterval(id);
   }, [token]);
-  useEffect(() => { setLinea("311 132 52 25"); }, []); // mismo número que el sitio actual; POR CONFIRMAR con la Unión
 
   return (
     <div className="pagina"><Encabezado subtitulo={t("Viaje en vivo", "Live ride")} />
@@ -41,7 +39,7 @@ export function ViajeCompartido() {
               <p className="nota">{t("Se actualiza sola cada 10 segundos.", "Updates every 10 seconds.")}</p>
             </>
           )}
-        <p className="nota">{t("Emergencias 911", "Emergency 911")} · {t("Línea de las Mujeres", "Women's Hotline")} {linea}</p>
+        <p className="nota">{t("Emergencias 911", "Emergency 911")} · {t("Línea de atención a mujeres: PENDIENTE", "Women's hotline: PENDING")}</p>
       </main>
     </div>
   );
