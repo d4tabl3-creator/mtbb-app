@@ -176,7 +176,7 @@ Las tarifas del aeropuerto son más altas que las del taxi local; la matriz se r
 - PENDIENTE: claves de LiveKit (cargarlas como secretos, §7).
 - PENDIENTE: texto del aviso de privacidad.
 - PENDIENTE: si la Unión está constituida (acta y RFC), para la Fase 2.
-- Tarea aparte (en espera de «adelante»): cerrar la lectura y escritura pública de `mtbb_viajes` sin romper `/tablet` ni `/viaje`.
+- `mtbb_viajes` (sitio, proyecto datable-sistema): pasos 1 y 2 hechos el 2-dic-2026 (funciones con llave por viaje + `/tablet` y `/viaje` publicados usándolas). Paso 3 PENDIENTE: quitar el acceso directo (`supabase/sitio/0002_mtbb_viajes_cerrar.sql`) después de confirmar en una tableta real que el viaje en vivo funciona. Los SQL del sitio viven en `supabase/sitio/` y se aplican en datable-sistema, no en mtbb.
 
 ## 13. Estructura
 
